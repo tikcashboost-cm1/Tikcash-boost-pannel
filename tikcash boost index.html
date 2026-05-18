@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>TIKCASH AFRICA | Booster de croissance sociale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 179, 71, 0.3); border-radius: 10px; }
+        body { background-color: #020408; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .faq-container details {
+            transition: all 0.3s ease;
+        }
+        .faq-container details[open] {
+            background: rgba(255, 179, 71, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+        const Icons = {
+            TikTok: () => '<svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>',
+            Instagram: () => '<svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>',
+            Youtube: () => '<svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>',
+            Facebook: () => '<svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+            Users: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+            Heart: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+            Eye: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+            MessageCircle: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+            Share2: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+            Zap: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+            ShieldCheck: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+            ChevronDown: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><polyline points="6 9 12 15 18 9"/></svg>',
+            TrendingUp: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>',
+            Award: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>',
+            Bell: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+            ArrowLeft: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+            Star: () => '<svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+            X: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+            Rocket: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
+            Target: () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
+        };
+
+        const WHATSAPP_NUMBER = '237694736156';
+        const CFA_TO_USD_RATE = 610;
+
+        // Mapping des noms de packs vers leurs liens de paiement direct
+        const PACK_PAYMENT_LINKS = {
+            "Pack Decouverte": "https://beeaplph.mychariow.shop/prd_yskxif/checkout",
+            "Pack Viral": "https://beeaplph.mychariow.shop/prd_a7qvqd/checkout",
+            "Pack Pro": "https://beeaplph.mychariow.shop/prd_ntpnxx/checkout",
+            "Pack Influenceur": "https://beeaplph.mychariow.shop/prd_6119ys/checkout"
+        };
+
+        // Prix augmentés de 20%
+        const NETWORKS = [
+            { 
+                id: 'tiktok', name: 'TikTok', color: '#ff0050', bgColor: 'bg-[#ff0050]/10', borderColor: 'border-[#ff0050]/30', textColor: 'text-[#ff0050]',
+                description: 'Devenez viral sur le FYP avec des vues organiques et des abonnés réels qui interagissent.',
+                benefits: ['Algorithme FYP', 'Monetisation rapide', 'Viralite instantanee', 'Tendance mondiale'],
+                packs: [
+                    { id: 'tt-start', name: 'Pack Decouverte', subscribers: 500, likes: 500, views: 5000, comments: 30, shares: 10, icon: 'Rocket', badge: 'NOUVEAU', priceCFA: 3864,
+                      description: 'Ideal pour deverouiller vos premieres vues et commencer a exister sur TikTok.' },
+                    { id: 'tt-popular', name: 'Pack Viral', subscribers: 1500, likes: 1500, views: 20000, comments: 100, shares: 40, icon: 'Zap', badge: 'POPULAIRE', priceCFA: 9419,
+                      description: 'Pour passer le cap des 1000 abonnes et activer la monetisation TikTok.' },
+                    { id: 'tt-pro', name: 'Pack Pro', subscribers: 5000, likes: 4000, views: 80000, comments: 300, shares: 150, icon: 'Target', badge: 'RECOMMANDE', priceCFA: 22459,
+                      description: 'Atteignez le statut de createur confirme et attirez les marques.' },
+                    { id: 'tt-elite', name: 'Pack Influenceur', subscribers: 10000, likes: 6000, views: 100000, comments: 500, shares: 250, icon: 'Award', badge: 'CERTIFIE', priceCFA: 40572,
+                      description: 'Devenez une veritable star TikTok avec des centaines de milliers de vues.' }
+                ]},
+            { 
+                id: 'instagram', name: 'Instagram', color: '#E1306C', bgColor: 'bg-[#E1306C]/10', borderColor: 'border-[#E1306C]/30', textColor: 'text-[#E1306C]',
+                description: 'Boostez votre engagement sur Reels, Posts et Stories avec des followers reels.',
+                benefits: ['Engagement reel', 'Stories virales', 'Reels boostes', 'Badge bleu'],
+                packs: [
+                    { id: 'ig-start', name: 'Pack Decouverte', subscribers: 500, likes: 600, views: 6000, comments: 40, shares: 15, icon: 'Rocket', badge: 'NOUVEAU', priceCFA: 4140,
+                      description: 'Commencez votre aventure Instagram avec une base solide de followers.' },
+                    { id: 'ig-popular', name: 'Pack Viral', subscribers: 1500, likes: 1800, views: 25000, comments: 120, shares: 50, icon: 'Heart', badge: 'POPULAIRE', priceCFA: 10867,
+                      description: 'Explosez votre taux d\'engagement et devenez visible sur l\'algorithme.' },
+                    { id: 'ig-pro', name: 'Pack Pro', subscribers: 5000, likes: 5000, views: 100000, comments: 400, shares: 200, icon: 'Zap', badge: 'RECOMMANDE', priceCFA: 26082,
+                      description: 'Devenez micro-influenceur et attirez vos premiers partenariats.' },
+                    { id: 'ig-elite', name: 'Pack Influenceur', subscribers: 10000, likes: 6000, views: 100000, comments: 500, shares: 300, icon: 'Award', badge: 'CERTIFIE', priceCFA: 46368,
+                      description: 'Atteignez le sommet et collaborez avec les plus grandes marques.' }
+                ]},
+            { 
+                id: 'youtube', name: 'YouTube', color: '#FF0000', bgColor: 'bg-[#FF0000]/10', borderColor: 'border-[#FF0000]/30', textColor: 'text-[#FF0000]',
+                description: 'Developpez votre chaine avec des abonnes fideles et des vues qualifiees.',
+                benefits: ['Monetisation', 'Recommandations', 'Abonnes fideles', 'Vues qualifiees'],
+                packs: [
+                    { id: 'yt-start', name: 'Pack Decouverte', subscribers: 400, likes: 400, views: 8000, comments: 30, shares: 0, icon: 'Rocket', badge: 'NOUVEAU', priceCFA: 4830,
+                      description: 'Demarrez votre chaine et attirez vos premiers abonnes naturels.' },
+                    { id: 'yt-popular', name: 'Pack Viral', subscribers: 1200, likes: 960, views: 24000, comments: 100, shares: 0, icon: 'TrendingUp', badge: 'POPULAIRE', priceCFA: 13910,
+                      description: 'Approchez les 1000 abonnes et preparez la monetisation.' },
+                    { id: 'yt-pro', name: 'Pack Pro', subscribers: 5000, likes: 3200, views: 96000, comments: 350, shares: 0, icon: 'Target', badge: 'RECOMMANDE', priceCFA: 34776,
+                      description: 'Explosez vos statistiques et devenez eligible au Programme Partenaire.' },
+                    { id: 'yt-elite', name: 'Pack Influenceur', subscribers: 10000, likes: 4800, views: 80000, comments: 500, shares: 0, icon: 'Award', badge: 'CERTIFIE', priceCFA: 60859,
+                      description: 'Devenez YouTubeur certifie avec des centaines de milliers de vues.' }
+                ]},
+            { 
+                id: 'facebook', name: 'Facebook', color: '#1877F2', bgColor: 'bg-[#1877F2]/10', borderColor: 'border-[#1877F2]/30', textColor: 'text-[#1877F2]',
+                description: 'Creez une communaute engagee sur votre page et dans vos groupes.',
+                benefits: ['Pages pros', 'Groupes actifs', 'Reach organique', 'Monetisation'],
+                packs: [
+                    { id: 'fb-start', name: 'Pack Decouverte', subscribers: 600, likes: 500, views: 7000, comments: 40, shares: 20, icon: 'Rocket', badge: 'NOUVEAU', priceCFA: 3450,
+                      description: 'Lancez votre page Facebook avec une premiere vague de followers.' },
+                    { id: 'fb-popular', name: 'Pack Viral', subscribers: 1800, likes: 1500, views: 30000, comments: 120, shares: 60, icon: 'Share2', badge: 'POPULAIRE', priceCFA: 8694,
+                      description: 'Faites decoller votre page avec des partages et un engagement massif.' },
+                    { id: 'fb-pro', name: 'Pack Pro', subscribers: 6000, likes: 5000, views: 120000, comments: 400, shares: 250, icon: 'Zap', badge: 'RECOMMANDE', priceCFA: 21011,
+                      description: 'Devenez une page incontournable dans votre niche.' },
+                    { id: 'fb-elite', name: 'Pack Influenceur', subscribers: 10000, likes: 6000, views: 100000, comments: 500, shares: 400, icon: 'Award', badge: 'CERTIFIE', priceCFA: 37674,
+                      description: 'Dominez votre secteur et monetisez votre audience.' }
+                ]}
+        ];
+
+        // Nouveaux avis ajoutés
+        const TESTIMONIALS = [
+            { name: "Fatou Binetou", city: "Dakar, Senegal", text: "Avec le Pack Viral TikTok, j'ai depasse les 1500 abonnes en 48h ! Mon dernier Reel a fait 50k vues. Je recommande vivement !", avatar: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=200", service: "Pack Viral TikTok", rating: 5 },
+            { name: "Amadou Diallo", city: "Bamako, Mali", text: "Le Pack Pro YouTube m'a permis d'atteindre les 4000 abonnes et de deverouiller la monetisation. Un investissement rentable !", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200", service: "Pack Pro YouTube", rating: 5 },
+            { name: "Chinaza Okafor", city: "Lagos, Nigeria", text: "Mon Instagram est passe de 500 a 5000 followers en une semaine. Les marques commencent a me contacter !", avatar: "https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?auto=format&fit=crop&q=80&w=200", service: "Pack Pro Instagram", rating: 5 },
+            { name: "Moussa Kone", city: "Abidjan, Cote d'Ivoire", text: "J'ai essaye d'acheter des abonnes seuls avant de connaitre TikCash. Resultat: 0 engagement, compte qui semblait faux. Avec le pack complet, j'ai des vrais likes et commentaires !", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200", service: "Pack Engagement Instagram", rating: 5 },
+            { name: "Aicha Traore", city: "Bamako, Mali", text: "Le service client est reactif et professionnel. En moins d'une heure, mes videos TikTok ont explose. Fini les comptes morts sans interaction !", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200", service: "Pack Viral TikTok", rating: 5 },
+            { name: "Jean Claude", city: "Douala, Cameroun", text: "Compare a d'autres services, TikCash est le seul qui m'a offert un vrai engagement. Mes abonnes commentent et partagent mes publications. Ca change tout !", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200", service: "Pack Pro Facebook", rating: 5 }
+        ];
+
+        // FAQ reduite et concise pour mobile
+        const FAQS = [
+            { q: "Pourquoi ne pas acheter que des abonnes ?", a: "Acheter uniquement des abonnes sans likes ni commentaires donne un compte vide et suspect. Les algorithmes detectent ce desequilibre et peuvent sanctionner votre compte. Nos packs incluent des interactions naturelles pour un profil credible." },
+            { q: "Risque de blocage ?", a: "Aucun risque ! Nos methodes sont 100% securisees et respectent les CGU des plateformes. Nous n'utilisons jamais de bots ou de logiciels interdits. Votre compte reste totalement securise." },
+            { q: "Pourquoi nos packs sont meilleurs ?", a: "Nous fournissons un engagement complet : abonnes, likes, vues, commentaires. Cela simule une vraie communaute et booste votre credibilite aupres des marques et des algorithmes." },
+            { q: "Delai de livraison ?", a: "De 15 minutes a 48 heures selon le volume. Livraison progressive pour un effet naturel et indetectable." },
+            { q: "Garantie ?", a: "30 jours de garantie contre toute perte. Si vous perdez des abonnes ou des likes, nous les remplacons gratuitement." }
+        ];
+
+        function App() {
+            const [view, setView] = React.useState('home');
+            const [selectedNetwork, setSelectedNetwork] = React.useState('tiktok');
+            const [isModalOpen, setIsModalOpen] = React.useState(false);
+            const [selectedPack, setSelectedPack] = React.useState(null);
+            const [accountLink, setAccountLink] = React.useState('');
+            const [paymentMethod, setPaymentMethod] = React.useState('momo');
+            const [notes, setNotes] = React.useState('');
+            const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+
+            const activeNetwork = NETWORKS.find(n => n.id === selectedNetwork);
+            
+            const getUSDPrice = (cfa) => (cfa / CFA_TO_USD_RATE).toFixed(2);
+            
+            const handleOrder = (pack) => {
+                setSelectedPack(pack);
+                setIsModalOpen(true);
+            };
+            
+            const sendToWhatsApp = () => {
+                if (!accountLink) {
+                    alert("Veuillez entrer le lien de votre compte.");
+                    return;
+                }
+
+                // Récupérer le lien de paiement direct correspondant au pack sélectionné
+                const paymentLink = PACK_PAYMENT_LINKS[selectedPack.name] || "#";
+
+                // Message centré sur le lien de paiement - plus de deuxième lien WhatsApp
+                const message = "🟡 COMMANDE TIKCASH 🟡\n\n" +
+                    "📦 Pack: " + selectedPack?.name + " (" + activeNetwork.name + ")\n" +
+                    "💰 Prix: " + selectedPack?.priceCFA.toLocaleString() + " CFA\n\n" +
+                    "🔗 LIEN DE PAIEMENT DIRECT (cliquez pour payer) :\n" +
+                    paymentLink + "\n\n" +
+                    "📱 Mon compte: " + accountLink + "\n" +
+                    "💳 Paiement: " + paymentMethod.toUpperCase() + "\n" +
+                    (notes ? "📝 Infos: " + notes + "\n" : "") + "\n" +
+                    "✅ Apres paiement, votre pack sera livre sous 15-30 min.\n\n" +
+                    "Merci ! 🙏";
+                
+                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+                setIsModalOpen(false);
+            };
+            
+            const navigateToNetwork = (id) => {
+                setSelectedNetwork(id);
+                setView('network');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+            
+            const goBack = () => {
+                setView('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const IconComponent = ({ name, className = "", size = 24 }) => {
+                const iconHtml = Icons[name] ? Icons[name]() : '';
+                return React.createElement('div', { 
+                    className: className,
+                    dangerouslySetInnerHTML: { __html: iconHtml.replace(/width="24" height="24"/g, `width="${size}" height="${size}"`) }
+                });
+            };
+
+            return React.createElement('div', { className: "min-h-screen bg-[#020408] text-white font-['Inter',sans-serif] pb-20 overflow-x-hidden w-full" },
+                React.createElement('nav', { className: "fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10" },
+                    React.createElement('div', { className: "w-full px-4 py-3 flex justify-between items-center max-w-7xl mx-auto" },
+                        React.createElement('div', { className: "flex items-center gap-2 cursor-pointer flex-shrink-0", onClick: () => { setView('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+                            React.createElement('div', { className: "w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-[#ffb347] to-[#ff8c00] rounded-xl flex items-center justify-center shadow-lg" },
+                                React.createElement(IconComponent, { name: "TrendingUp", className: "text-black", size: 20 })
+                            ),
+                            React.createElement('span', { className: "font-black text-lg sm:text-xl tracking-tighter" }, "TIK", React.createElement('span', { className: "text-[#ffb347]" }, "CASH"))
+                        ),
+                        React.createElement('div', { className: "hidden md:flex items-center gap-6 lg:gap-8 text-sm font-black uppercase tracking-widest text-gray-400" },
+                            React.createElement('button', { onClick: () => setView('home'), className: `hover:text-[#ffb347] transition-colors ${view === 'home' ? 'text-[#ffb347]' : ''}` }, "ACCUEIL"),
+                            React.createElement('button', { onClick: () => setView('about'), className: `hover:text-[#ffb347] transition-colors ${view === 'about' ? 'text-[#ffb347]' : ''}` }, "CONCEPT"),
+                            React.createElement('button', { onClick: () => setView('faq'), className: `hover:text-[#ffb347] transition-colors ${view === 'faq' ? 'text-[#ffb347]' : ''}` }, "AIDE"),
+                            React.createElement('button', { onClick: () => { setView('home'); setTimeout(() => document.getElementById('stats')?.scrollIntoView({ behavior: 'smooth' }), 100); }, className: "bg-gradient-to-r from-[#ffb347] to-[#ff8c00] text-black px-5 py-2 rounded-full font-black hover:scale-105 transition-transform shadow-lg text-xs" }, "COMMANDER")
+                        ),
+                        React.createElement('button', { className: "md:hidden text-white p-2", onClick: () => setMobileMenuOpen(!mobileMenuOpen) },
+                            mobileMenuOpen ? React.createElement(IconComponent, { name: "X", size: 24 }) : React.createElement('div', { className: "space-y-1.5" }, 
+                                React.createElement('div', { className: "w-5 h-0.5 bg-[#ffb347]" }),
+                                React.createElement('div', { className: "w-5 h-0.5 bg-white" }),
+                                React.createElement('div', { className: "w-3 h-0.5 bg-[#ffb347]" })
+                            )
+                        )
+                    ),
+                    mobileMenuOpen && React.createElement('div', { className: "md:hidden bg-[#0d1117] border-b border-white/10 p-5 flex flex-col gap-5" },
+                        React.createElement('button', { onClick: () => { setView('home'); setMobileMenuOpen(false); }, className: "text-lg font-black uppercase tracking-widest flex items-center gap-3" }, React.createElement(IconComponent, { name: "TrendingUp", size: 20 }), " ACCUEIL"),
+                        React.createElement('button', { onClick: () => { setView('about'); setMobileMenuOpen(false); }, className: "text-lg font-black uppercase tracking-widest flex items-center gap-3" }, React.createElement(IconComponent, { name: "Users", size: 20 }), " CONCEPT"),
+                        React.createElement('button', { onClick: () => { setView('faq'); setMobileMenuOpen(false); }, className: "text-lg font-black uppercase tracking-widest flex items-center gap-3" }, React.createElement(IconComponent, { name: "Bell", size: 20 }), " AIDE / FAQ"),
+                        React.createElement('button', { onClick: () => { setMobileMenuOpen(false); setView('home'); }, className: "bg-gradient-to-r from-[#ffb347] to-[#ff8c00] text-black w-full py-3 rounded-xl font-black text-base" }, "DEMARRER MAINTENANT")
+                    )
+                ),
+
+                // Section explication sur mobile
+                view === 'home' && React.createElement('div', { className: "w-full overflow-x-hidden" },
+                    React.createElement('section', { className: "relative pt-24 sm:pt-28 md:pt-32 pb-12 sm:pb-16 px-4 overflow-hidden" },
+                        React.createElement('div', { className: "absolute inset-0 opacity-30 pointer-events-none" },
+                            React.createElement('div', { className: "absolute top-20 left-10 w-48 h-48 sm:w-72 sm:h-72 bg-[#ffb347]/20 rounded-full blur-3xl animate-pulse" }),
+                            React.createElement('div', { className: "absolute bottom-20 right-10 w-64 h-64 sm:w-96 sm:h-96 bg-[#ff8c00]/20 rounded-full blur-3xl animate-pulse delay-1000" })
+                        ),
+                        React.createElement('div', { className: "w-full max-w-7xl mx-auto text-center relative z-10" },
+                            React.createElement('div', { className: "inline-flex items-center gap-2 bg-white/5 border border-white/10 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full mb-6 sm:mb-8 animate-float" },
+                                React.createElement('span', { className: "flex h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full bg-[#ffb347] animate-pulse" }),
+                                React.createElement('span', { className: "text-[8px] sm:text-[10px] font-black text-white uppercase tracking-widest" }, "ENGAGEMENT REEL")
+                            ),
+                            React.createElement('h1', { className: "text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-6 sm:mb-8 leading-[1.1] sm:leading-[0.9] tracking-tighter uppercase" }, 
+                                "ACTIVE ta ", React.createElement('br', null), React.createElement('span', { className: "text-transparent bg-clip-text bg-gradient-to-r from-[#ffb347] to-[#ff8c00]" }, "FORCE VIRALE")
+                            ),
+                            React.createElement('p', { className: "text-gray-400 text-base sm:text-lg mb-8 sm:mb-12 max-w-xl mx-auto font-medium px-4" }, 
+                                "Le booster n°1 des createurs africains. Rapide, discret, garanti."
+                            ),
+                            React.createElement('div', { className: "grid grid-cols-2 gap-3 sm:gap-4 max-w-3xl mx-auto mb-8 sm:mb-12 px-2" }, 
+                                NETWORKS.map(network => React.createElement('button', { key: network.id, onClick: () => navigateToNetwork(network.id), className: `group bg-[#0d1117] border-2 ${network.borderColor} p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] flex flex-col items-center gap-2 sm:gap-3 hover:${network.borderColor} transition-all hover:scale-105 hover:${network.bgColor}` },
+                                    React.createElement('div', { className: `w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl ${network.bgColor} flex items-center justify-center ${network.textColor}` }, 
+                                        React.createElement(IconComponent, { name: network.id === 'tiktok' ? 'TikTok' : network.id === 'instagram' ? 'Instagram' : network.id === 'youtube' ? 'Youtube' : 'Facebook', size: 24 })
+                                    ),
+                                    React.createElement('span', { className: `font-black text-xs uppercase tracking-widest ${network.textColor}` }, network.name)
+                                ))
+                            ),
+                            React.createElement('button', { onClick: () => document.getElementById('stats')?.scrollIntoView({ behavior: 'smooth' }), className: "bg-gradient-to-r from-[#ffb347] to-[#ff8c00] text-black px-6 sm:px-10 py-3 sm:py-5 rounded-2xl sm:rounded-3xl font-black text-base sm:text-lg w-full max-w-xs shadow-xl hover:scale-105 transition-transform" }, 
+                                "EXPLOSER MES CHIFFRES 🚀"
+                            )
+                        )
+                    ),
+                    
+                    // Section explication pourquoi nos packs sont meilleurs
+                    React.createElement('section', { className: "py-8 sm:py-12 px-4 bg-gradient-to-r from-[#ffb347]/5 to-transparent" },
+                        React.createElement('div', { className: "w-full max-w-7xl mx-auto" },
+                            React.createElement('div', { className: "text-center mb-8" },
+                                React.createElement('h2', { className: "text-2xl sm:text-3xl font-black uppercase tracking-tighter mb-3" }, "POURQUOI NOS PACKS SONT UNIQUES ?"),
+                                React.createElement('div', { className: "w-20 h-1 bg-[#ffb347] mx-auto rounded-full" })
+                            ),
+                            React.createElement('div', { className: "grid grid-cols-1 sm:grid-cols-2 gap-6" },
+                                React.createElement('div', { className: "bg-[#0d1117] p-6 rounded-2xl border border-[#ffb347]/20 hover:border-[#ffb347]/50 transition-all" },
+                                    React.createElement('div', { className: "flex items-center gap-3 mb-4" },
+                                        React.createElement('div', { className: "w-12 h-12 bg-[#ffb347]/20 rounded-xl flex items-center justify-center text-[#ffb347]" }, React.createElement(IconComponent, { name: "Users", size: 24 })),
+                                        React.createElement('h3', { className: "font-black text-lg" }, "Contre les faux comptes")
+                                    ),
+                                    React.createElement('p', { className: "text-gray-400 text-sm leading-relaxed" }, "Acheter uniquement des abonnes sans interactions est dangereux. Les algorithmes detectent facilement ces comptes sans vie. Resultat: votre profil parait faux et vous risquez la sanction." )
+                                ),
+                                React.createElement('div', { className: "bg-[#0d1117] p-6 rounded-2xl border border-[#ffb347]/20 hover:border-[#ffb347]/50 transition-all" },
+                                    React.createElement('div', { className: "flex items-center gap-3 mb-4" },
+                                        React.createElement('div', { className: "w-12 h-12 bg-[#ffb347]/20 rounded-xl flex items-center justify-center text-[#ffb347]" }, React.createElement(IconComponent, { name: "Heart", size: 24 })),
+                                        React.createElement('h3', { className: "font-black text-lg" }, "Engagement complet")
+                                    ),
+                                    React.createElement('p', { className: "text-gray-400 text-sm leading-relaxed" }, "Nos packs incluent likes, commentaires et partages. Un vrai taux d'engagement attire naturellement plus de monde et booste votre credibilite aupres des marques." )
+                                ),
+                                React.createElement('div', { className: "bg-[#0d1117] p-6 rounded-2xl border border-[#ffb347]/20 hover:border-[#ffb347]/50 transition-all" },
+                                    React.createElement('div', { className: "flex items-center gap-3 mb-4" },
+                                        React.createElement('div', { className: "w-12 h-12 bg-[#ffb347]/20 rounded-xl flex items-center justify-center text-[#ffb347]" }, React.createElement(IconComponent, { name: "ShieldCheck", size: 24 })),
+                                        React.createElement('h3', { className: "font-black text-lg" }, "Zero risque de blocage")
+                                    ),
+                                    React.createElement('p', { className: "text-gray-400 text-sm leading-relaxed" }, "Notre technologie est 100% conforme aux CGU. Pas de bots, pas de logiciels interdits. Votre compte reste totalement securise et nous garantissons aucun risque." )
+                                ),
+                                React.createElement('div', { className: "bg-[#0d1117] p-6 rounded-2xl border border-[#ffb347]/20 hover:border-[#ffb347]/50 transition-all" },
+                                    React.createElement('div', { className: "flex items-center gap-3 mb-4" },
+                                        React.createElement('div', { className: "w-12 h-12 bg-[#ffb347]/20 rounded-xl flex items-center justify-center text-[#ffb347]" }, React.createElement(IconComponent, { name: "TrendingUp", size: 24 })),
+                                        React.createElement('h3', { className: "font-black text-lg" }, "Croissance naturelle")
+                                    ),
+                                    React.createElement('p', { className: "text-gray-400 text-sm leading-relaxed" }, "Nos interactions sont distribuees progressivement. Votre audience augmente de maniere organique, exactement comme si vous etiez devenu viral naturellement." )
+                                )
+                            )
+                        )
+                    ),
+
+                    React.createElement('section', { id: "stats", className: "py-8 sm:py-12 border-y border-white/5 bg-white/[0.01]" },
+                        React.createElement('div', { className: "w-full max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8" },
+                            React.createElement('div', { className: "flex flex-col items-center" }, React.createElement('div', { className: "text-2xl sm:text-4xl md:text-5xl font-black text-[#ffb347] mb-1 sm:mb-2" }, "150k+"), React.createElement('div', { className: "text-gray-400 text-[10px] sm:text-sm uppercase tracking-widest font-black text-center" }, "Commandes traitees")),
+                            React.createElement('div', { className: "flex flex-col items-center" }, React.createElement('div', { className: "text-2xl sm:text-4xl md:text-5xl font-black text-[#ffb347] mb-1 sm:mb-2" }, "15min"), React.createElement('div', { className: "text-gray-400 text-[10px] sm:text-sm uppercase tracking-widest font-black text-center" }, "Delai moyen")),
+                            React.createElement('div', { className: "flex flex-col items-center" }, React.createElement('div', { className: "text-2xl sm:text-4xl md:text-5xl font-black text-[#ffb347] mb-1 sm:mb-2" }, "99%"), React.createElement('div', { className: "text-gray-400 text-[10px] sm:text-sm uppercase tracking-widest font-black text-center" }, "Satisfaction")),
+                            React.createElement('div', { className: "flex flex-col items-center" }, React.createElement('div', { className: "text-2xl sm:text-4xl md:text-5xl font-black text-[#ffb347] mb-1 sm:mb-2" }, "24/7"), React.createElement('div', { className: "text-gray-400 text-[10px] sm:text-sm uppercase tracking-widest font-black text-center" }, "Support client"))
+                        )
+                    ),
+                    
+                    // Témoignages
+                    React.createElement('section', { className: "py-16 sm:py-24 px-4" },
+                        React.createElement('div', { className: "w-full max-w-7xl mx-auto" },
+                            React.createElement('div', { className: "text-center mb-10 sm:mb-16" }, 
+                                React.createElement('h2', { className: "text-2xl sm:text-3xl md:text-5xl font-black uppercase tracking-tighter mb-3 sm:mb-4" }, "ILS NOUS FONT CONFIANCE"),
+                                React.createElement('p', { className: "text-gray-500 text-xs sm:text-sm font-bold uppercase tracking-widest" }, "Rejoignez les +100k createurs satisfaits")
+                            ),
+                            React.createElement('div', { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" }, 
+                                TESTIMONIALS.map((t, i) => React.createElement('div', { key: i, className: "bg-[#0d1117] p-6 rounded-2xl border border-white/5 hover:border-[#ffb347]/30 transition-all" },
+                                    React.createElement('div', { className: "flex items-center gap-4 mb-4" }, 
+                                        React.createElement('img', { src: t.avatar, className: "w-12 h-12 rounded-full object-cover", alt: t.name }),
+                                        React.createElement('div', null, React.createElement('div', { className: "font-bold" }, t.name), React.createElement('div', { className: "text-[10px] text-gray-500" }, t.city))
+                                    ),
+                                    React.createElement('div', { className: "flex gap-1 mb-3" }, [1,2,3,4,5].map(s => React.createElement(IconComponent, { key: s, name: "Star", className: "text-[#ffb347]", size: 14 }))),
+                                    React.createElement('p', { className: "text-gray-400 text-sm italic mb-4" }, `"${t.text}"`),
+                                    React.createElement('div', { className: "text-[10px] text-[#ffb347] font-black uppercase" }, t.service)
+                                ))
+                            )
+                        )
+                    )
+                ),
+
+                // Page FAQ réduite et compacte pour mobile
+                view === 'faq' && React.createElement('div', { className: "pt-20 sm:pt-32 pb-24 sm:pb-32 px-4 w-full max-w-4xl mx-auto" },
+                    React.createElement('button', { onClick: goBack, className: "inline-flex items-center gap-2 text-gray-500 font-black uppercase tracking-widest text-xs mb-6 sm:mb-10" }, React.createElement(IconComponent, { name: "ArrowLeft", size: 16 }), " Retour"),
+                    React.createElement('h2', { className: "text-2xl sm:text-4xl md:text-6xl font-black mb-6 sm:mb-10 uppercase tracking-tighter" }, "QUESTIONS ", React.createElement('span', { className: "text-[#ffb347]" }, "FREQUENTES")),
+                    
+                    // Explication claire au debut de la FAQ
+                    React.createElement('div', { className: "mb-8 p-5 bg-gradient-to-r from-[#ffb347]/10 to-[#ff8c00]/10 rounded-2xl border border-[#ffb347]/20" },
+                        React.createElement('h3', { className: "font-black text-base mb-2 flex items-center gap-2" }, React.createElement(IconComponent, { name: "ShieldCheck", size: 20 }), "Pourquoi nos packs sont superieurs ?"),
+                        React.createElement('p', { className: "text-gray-300 text-sm mb-3" }, "Acheter uniquement des abonnes sans engagement est risque et inefficace. Les algorithmes penalisent les comptes avec un fort desequilibre entre abonnes et interactions."),
+                        React.createElement('p', { className: "text-gray-300 text-sm" }, "Nos packs livrent des interactions completes (likes, commentaires, partages) qui simulent une vraie communaute. Votre compte parait naturel, credible et attire l'attention des marques et des algorithmes. Resultat: croissance organique garantie sans risque de blocage !")
+                    ),
+                    
+                    React.createElement('div', { className: "faq-container space-y-3" }, FAQS.map((faq, idx) => 
+                        React.createElement('details', { key: idx, className: "group bg-white/[0.02] border border-white/10 rounded-xl overflow-hidden hover:border-[#ffb347]/30 transition-all" },
+                            React.createElement('summary', { className: "flex items-center justify-between p-4 cursor-pointer list-none font-black text-sm" }, faq.q, React.createElement(IconComponent, { name: "ChevronDown", className: "text-[#ffb347] transition-transform group-open:rotate-180 flex-shrink-0", size: 16 })),
+                            React.createElement('div', { className: "p-4 pt-0 text-gray-400 text-xs leading-relaxed border-t border-white/5 mt-2" }, faq.a)
+                        )
+                    ))
+                ),
+
+                view === 'network' && activeNetwork && React.createElement('div', { className: "pt-20 sm:pt-24 pb-24 sm:pb-32 px-4 w-full overflow-x-hidden" },
+                    React.createElement('div', { className: "w-full max-w-7xl mx-auto" },
+                        React.createElement('button', { onClick: goBack, className: "inline-flex items-center gap-2 text-gray-500 font-black uppercase tracking-widest text-xs mb-6 sm:mb-10 hover:text-white transition-colors" }, 
+                            React.createElement(IconComponent, { name: "ArrowLeft", size: 16 }), " Retour"
+                        ),
+                        
+                        React.createElement('div', { className: `mb-8 sm:mb-12 p-5 sm:p-8 rounded-2xl sm:rounded-3xl ${activeNetwork.bgColor} border ${activeNetwork.borderColor}` },
+                            React.createElement('div', { className: "flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6" },
+                                React.createElement('div', { className: "flex items-center gap-3 sm:gap-4" },
+                                    React.createElement('div', { className: `w-14 h-14 sm:w-20 sm:h-20 ${activeNetwork.bgColor} rounded-xl sm:rounded-2xl flex items-center justify-center ${activeNetwork.textColor} border-2 ${activeNetwork.borderColor}` },
+                                        React.createElement(IconComponent, { name: activeNetwork.id === 'tiktok' ? 'TikTok' : activeNetwork.id === 'instagram' ? 'Instagram' : activeNetwork.id === 'youtube' ? 'Youtube' : 'Facebook', size: 32 })
+                                    ),
+                                    React.createElement('div', null,
+                                        React.createElement('h2', { className: `text-3xl sm:text-5xl md:text-7xl font-black tracking-tighter ${activeNetwork.textColor}` }, activeNetwork.name),
+                                        React.createElement('p', { className: "text-gray-400 text-xs sm:text-sm mt-1 sm:mt-2 max-w-md" }, activeNetwork.description)
+                                    )
+                                ),
+                                React.createElement('div', { className: "flex gap-1.5 sm:gap-2 flex-wrap justify-center" },
+                                    activeNetwork.benefits.map((benefit, i) => 
+                                        React.createElement('span', { key: i, className: `px-2 sm:px-3 py-0.5 sm:py-1 ${activeNetwork.bgColor} ${activeNetwork.textColor} rounded-full text-[8px] sm:text-xs font-black uppercase` }, benefit)
+                                    )
+                                )
+                            )
+                        ),
+
+                        React.createElement('div', { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6" }, 
+                            activeNetwork.packs.map((pack, idx) => React.createElement('div', { key: pack.id, className: `bg-[#0a0c10] border-2 ${activeNetwork.borderColor} rounded-2xl sm:rounded-[2rem] p-4 sm:p-6 relative overflow-hidden group hover:scale-105 transition-all duration-300 hover:shadow-2xl` },
+                                React.createElement('div', { className: `absolute top-2 sm:top-4 right-2 sm:right-4 ${activeNetwork.bgColor} ${activeNetwork.textColor} px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[8px] sm:text-[10px] font-black uppercase z-10` }, pack.badge),
+                                React.createElement('div', { className: `w-12 h-12 sm:w-16 sm:h-16 ${activeNetwork.bgColor} rounded-xl flex items-center justify-center mb-3 sm:mb-4 ${activeNetwork.textColor}` },
+                                    React.createElement(IconComponent, { name: pack.icon, size: 28 })
+                                ),
+                                React.createElement('h3', { className: `text-lg sm:text-xl font-black mb-1 sm:mb-2 ${activeNetwork.textColor}` }, pack.name),
+                                React.createElement('p', { className: "text-[10px] sm:text-xs text-gray-400 mb-4 sm:mb-6 leading-relaxed" }, pack.description),
+                                
+                                React.createElement('div', { className: "space-y-2 sm:space-y-3 mb-4 sm:mb-6 text-xs sm:text-sm" },
+                                    React.createElement('div', { className: "flex justify-between items-center" }, 
+                                        React.createElement('span', { className: "flex items-center gap-1 sm:gap-2 text-gray-400" }, React.createElement(IconComponent, { name: "Users", size: 14 }), "Abonnes"), 
+                                        React.createElement('span', { className: `font-bold ${activeNetwork.textColor}` }, `+${pack.subscribers.toLocaleString()}`)
+                                    ),
+                                    React.createElement('div', { className: "flex justify-between items-center" }, 
+                                        React.createElement('span', { className: "flex items-center gap-1 sm:gap-2 text-gray-400" }, React.createElement(IconComponent, { name: "Heart", size: 14 }), "Likes"), 
+                                        React.createElement('span', { className: `font-bold ${activeNetwork.textColor}` }, `+${pack.likes.toLocaleString()}`)
+                                    ),
+                                    React.createElement('div', { className: "flex justify-between items-center" }, 
+                                        React.createElement('span', { className: "flex items-center gap-1 sm:gap-2 text-gray-400" }, React.createElement(IconComponent, { name: "Eye", size: 14 }), "Vues"), 
+                                        React.createElement('span', { className: `font-bold ${activeNetwork.textColor}` }, `+${pack.views.toLocaleString()}`)
+                                    ),
+                                    pack.comments > 0 && React.createElement('div', { className: "flex justify-between items-center" }, 
+                                        React.createElement('span', { className: "flex items-center gap-1 sm:gap-2 text-gray-400" }, React.createElement(IconComponent, { name: "MessageCircle", size: 14 }), "Commentaires"), 
+                                        React.createElement('span', { className: `font-bold ${activeNetwork.textColor}` }, `+${pack.comments.toLocaleString()}`)
+                                    ),
+                                    pack.shares > 0 && React.createElement('div', { className: "flex justify-between items-center" }, 
+                                        React.createElement('span', { className: "flex items-center gap-1 sm:gap-2 text-gray-400" }, React.createElement(IconComponent, { name: "Share2", size: 14 }), "Partages"), 
+                                        React.createElement('span', { className: `font-bold ${activeNetwork.textColor}` }, `+${pack.shares.toLocaleString()}`)
+                                    )
+                                ),
+                                
+                                React.createElement('div', { className: `bg-black/40 rounded-xl sm:rounded-2xl p-3 sm:p-4 mb-4 sm:mb-6 border ${activeNetwork.borderColor}` }, 
+                                    React.createElement('div', { className: `text-2xl sm:text-3xl font-black ${activeNetwork.textColor}` }, `${pack.priceCFA.toLocaleString()} CFA`),
+                                    React.createElement('div', { className: "text-[8px] sm:text-[10px] text-gray-500 font-black uppercase mt-0.5 sm:mt-1" }, `~ $${getUSDPrice(pack.priceCFA)} USD`)
+                                ),
+                                
+                                React.createElement('button', { onClick: () => handleOrder(pack), className: `w-full ${activeNetwork.bgColor} ${activeNetwork.textColor} font-black py-3 sm:py-4 rounded-xl hover:scale-105 transition-all shadow-lg text-xs sm:text-sm` }, 
+                                    "COMMANDER MAINTENANT 🔥"
+                                )
+                            ))
+                        )
+                    )
+                ),
+
+                view === 'about' && React.createElement('div', { className: "pt-20 sm:pt-32 pb-24 sm:pb-32 px-4 w-full overflow-x-hidden" },
+                    React.createElement('div', { className: "w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12 sm:gap-24" },
+                        React.createElement('div', { className: "flex-1 w-full" },
+                            React.createElement('button', { onClick: goBack, className: "inline-flex items-center gap-2 text-gray-500 font-black uppercase tracking-widest text-xs mb-6 sm:mb-10" }, React.createElement(IconComponent, { name: "ArrowLeft", size: 16 }), " Retour"),
+                            React.createElement('h2', { className: "text-3xl sm:text-4xl md:text-7xl font-black mb-6 sm:mb-10 leading-[1.1] sm:leading-[0.9] tracking-tighter" }, "VOTRE TALENT MERITE ", React.createElement('span', { className: "text-[#ffb347]" }, "D'ETRE VU")),
+                            React.createElement('div', { className: "space-y-6 sm:space-y-8" },
+                                React.createElement('div', { className: "flex gap-4 sm:gap-6 p-5 sm:p-8 bg-white/[0.02] border border-white/5 rounded-2xl sm:rounded-[2.5rem] hover:border-[#ffb347]/30 transition-all" }, 
+                                    React.createElement('div', { className: "w-12 h-12 sm:w-14 sm:h-14 bg-[#ffb347]/10 rounded-2xl flex items-center justify-center shrink-0 text-[#ffb347]" }, React.createElement(IconComponent, { name: "Zap", size: 24 })), 
+                                    React.createElement('div', null, React.createElement('h4', { className: "font-black mb-1 sm:mb-2 uppercase text-base sm:text-lg" }, "Rapidite & Fiabilite"), React.createElement('p', { className: "text-xs sm:text-sm text-gray-500" }, "Deploiement immediat apres validation. Algorithmes optimises pour l'Afrique."))
+                                ),
+                                React.createElement('div', { className: "flex gap-4 sm:gap-6 p-5 sm:p-8 bg-white/[0.02] border border-white/5 rounded-2xl sm:rounded-[2.5rem] hover:border-[#ffb347]/30 transition-all" }, 
+                                    React.createElement('div', { className: "w-12 h-12 sm:w-14 sm:h-14 bg-[#ffb347]/10 rounded-2xl flex items-center justify-center shrink-0 text-[#ffb347]" }, React.createElement(IconComponent, { name: "ShieldCheck", size: 24 })), 
+                                    React.createElement('div', null, React.createElement('h4', { className: "font-black mb-1 sm:mb-2 uppercase text-base sm:text-lg" }, "Securite Garantie"), React.createElement('p', { className: "text-xs sm:text-sm text-gray-500" }, "Pas besoin de mot de passe. Respect total des conditions d'utilisation."))
+                                )
+                            )
+                        ),
+                        React.createElement('div', { className: "flex-1 w-full relative" },
+                            React.createElement('img', { src: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800", className: "rounded-3xl sm:rounded-[4rem] shadow-2xl border-4 border-white/5 w-full object-cover", alt: "Team" }),
+                            React.createElement('div', { className: "absolute -top-4 -right-4 sm:top-0 sm:right-0 bg-gradient-to-br from-[#ffb347] to-[#ff8c00] text-black font-black p-6 sm:p-10 rounded-2xl sm:rounded-[3rem] shadow-2xl rotate-6" }, 
+                                React.createElement('div', { className: "text-2xl sm:text-4xl" }, "100%"), 
+                                React.createElement('div', { className: "text-[8px] sm:text-xs uppercase tracking-widest" }, "AFRICAIN")
+                            )
+                        )
+                    )
+                ),
+
+                isModalOpen && selectedPack && React.createElement('div', { className: "fixed inset-0 z-[100] flex items-center justify-center px-3 sm:px-4", onClick: () => setIsModalOpen(false) },
+                    React.createElement('div', { className: "absolute inset-0 bg-black/95 backdrop-blur-md" }),
+                    React.createElement('div', { className: "bg-[#0a0c10] border border-white/10 w-full max-w-lg rounded-2xl sm:rounded-[3rem] relative z-50 shadow-2xl mx-3 sm:mx-4 max-h-[90vh] flex flex-col", onClick: (e) => e.stopPropagation() },
+                        React.createElement('div', { className: "p-4 sm:p-8 border-b border-white/5 flex justify-between items-center flex-shrink-0" }, 
+                            React.createElement('button', { onClick: () => setIsModalOpen(false), className: "text-gray-500 flex items-center gap-1 sm:gap-2 text-[10px] sm:text-xs uppercase font-black hover:text-white transition-colors" }, React.createElement(IconComponent, { name: "ArrowLeft", size: 14 }), " Retour"),
+                            React.createElement('div', { className: "font-black uppercase text-[10px] sm:text-xs bg-[#ffb347]/20 text-[#ffb347] px-3 py-1 rounded-full" }, "Paiement Securise")
+                        ),
+                        React.createElement('div', { className: "p-4 sm:p-8 space-y-4 sm:space-y-6 overflow-y-auto custom-scrollbar flex-1" },
+                            React.createElement('div', { className: `bg-gradient-to-r ${activeNetwork?.bgColor} p-4 sm:p-6 rounded-2xl sm:rounded-3xl border ${activeNetwork?.borderColor}` }, 
+                                React.createElement('div', { className: "text-[10px] sm:text-xs text-[#ffb347] font-black uppercase tracking-wider mb-1 sm:mb-2" }, `${activeNetwork?.name} - ${selectedPack.name}`), 
+                                React.createElement('div', { className: "text-base sm:text-2xl font-black mb-1" }, selectedPack.description),
+                                React.createElement('div', { className: `text-2xl sm:text-3xl font-bold ${activeNetwork?.textColor} mt-3 sm:mt-4` }, `${selectedPack.priceCFA.toLocaleString()} CFA`),
+                                React.createElement('div', { className: "text-[10px] sm:text-xs text-gray-500 mt-1" }, `~ $${getUSDPrice(selectedPack.priceCFA)} USD`)
+                            ),
+                            React.createElement('input', { type: "url", placeholder: "https://... (Lien de votre compte)", className: "w-full bg-black border-2 border-white/10 rounded-xl sm:rounded-2xl py-3 sm:py-4 px-4 sm:px-6 focus:outline-none focus:border-[#ffb347] text-xs sm:text-sm transition-all", value: accountLink, onChange: (e) => setAccountLink(e.target.value) }),
+                            React.createElement('textarea', { placeholder: "Instructions specifiques (optionnel)", className: "w-full bg-black border-2 border-white/10 rounded-xl sm:rounded-2xl py-3 sm:py-4 px-4 sm:px-6 focus:outline-none focus:border-[#ffb347] text-xs sm:text-sm h-20 sm:h-24 resize-none transition-all", value: notes, onChange: (e) => setNotes(e.target.value) }),
+                            React.createElement('div', { className: "grid grid-cols-2 gap-2 sm:gap-3" }, 
+                                ['Orange Money', 'Wave', 'Carte Bancaire', 'Crypto'].map((m, idx) => {
+                                    const val = m.toLowerCase().replace(' ', '');
+                                    return React.createElement('button', { key: m, onClick: () => setPaymentMethod(val), className: `py-2 sm:py-4 rounded-xl border-2 uppercase font-black text-[9px] sm:text-xs tracking-wider transition-all ${paymentMethod === val ? 'border-[#ffb347] text-white bg-[#ffb347]/20' : 'border-white/10 text-gray-500 hover:border-white/30'}` }, m);
+                                })
+                            )
+                        ),
+                        React.createElement('div', { className: "p-4 sm:p-8 border-t border-white/10 flex-shrink-0" }, 
+                            React.createElement('button', { onClick: sendToWhatsApp, className: "w-full bg-gradient-to-r from-[#ffb347] to-[#ff8c00] text-black font-black py-4 sm:py-5 rounded-xl sm:rounded-2xl hover:scale-105 transition-all text-base sm:text-lg mb-3 sm:mb-4 shadow-xl" }, "VALIDER SUR WHATSAPP 🔥"),
+                            React.createElement('div', { className: "text-center text-[8px] sm:text-[9px] text-gray-600 font-black uppercase flex items-center justify-center gap-1 sm:gap-2" }, 
+                                React.createElement(IconComponent, { name: "ShieldCheck", size: 10 }), " COMMANDE SECURISEE"
+                            )
+                        )
+                    )
+                ),
+
+                React.createElement('div', { className: "fixed bottom-0 left-0 w-full z-[80] bg-black/80 backdrop-blur-xl border-t border-white/10 py-2 px-4 md:hidden flex justify-around items-center" },
+                    React.createElement('button', { onClick: () => setView('home'), className: `flex flex-col items-center gap-0.5 ${view === 'home' ? 'text-[#ffb347]' : 'text-gray-500'}` }, React.createElement(IconComponent, { name: "TrendingUp", size: 18 }), React.createElement('span', { className: "text-[9px] font-black uppercase" }, "Accueil")),
+                    React.createElement('button', { onClick: () => navigateToNetwork('tiktok'), className: "flex flex-col items-center gap-0.5 text-[#ff0050]" }, React.createElement(IconComponent, { name: "TikTok", size: 18 }), React.createElement('span', { className: "text-[9px] font-black uppercase" }, "TikTok")),
+                    React.createElement('button', { onClick: () => navigateToNetwork('instagram'), className: "flex flex-col items-center gap-0.5 text-[#E1306C]" }, React.createElement(IconComponent, { name: "Instagram", size: 18 }), React.createElement('span', { className: "text-[9px] font-black uppercase" }, "Insta")),
+                    React.createElement('button', { onClick: () => setView('faq'), className: `flex flex-col items-center gap-0.5 ${view === 'faq' ? 'text-[#ffb347]' : 'text-gray-500'}` }, React.createElement(IconComponent, { name: "MessageCircle", size: 18 }), React.createElement('span', { className: "text-[9px] font-black uppercase" }, "Aide"))
+                ),
+
+                React.createElement('footer', { className: "py-12 sm:py-20 px-4 border-t border-white/5 text-center mt-12 sm:mt-20" },
+                    React.createElement('div', { className: "w-full max-w-7xl mx-auto" },
+                        React.createElement('div', { className: "flex items-center justify-center gap-2 mb-4 sm:mb-6" }, 
+                            React.createElement('div', { className: "w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-[#ffb347] to-[#ff8c00] rounded-xl flex items-center justify-center" }, React.createElement(IconComponent, { name: "Award", className: "text-black", size: 16 })), 
+                            React.createElement('div', { className: "font-black text-base sm:text-xl uppercase tracking-tighter" }, "TIKCASH ", React.createElement('span', { className: "text-[#ffb347]" }, "AFRICA"))
+                        ),
+                        React.createElement('p', { className: "text-gray-500 text-[10px] sm:text-xs font-bold mb-6 sm:mb-8 uppercase tracking-[0.2em] max-w-md mx-auto px-4" }, "La plateforme n°1 de croissance sociale pour les createurs du continent."),
+                        React.createElement('p', { className: "text-[8px] sm:text-[10px] text-gray-700 uppercase tracking-[0.3em]" }, "© 2026 TIKCASH • TOUS DROITS RESERVES")
+                    )
+                )
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+    </script>
+</body>
+</html>
